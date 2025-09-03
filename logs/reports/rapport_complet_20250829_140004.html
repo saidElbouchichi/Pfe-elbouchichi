@@ -1,0 +1,1509 @@
+
+        <!DOCTYPE html>
+        <html lang="fr">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>ONCF - Rapport Monitoring Freins Serrés</title>
+            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+            <style>
+                body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f8f9fa; }
+                .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; }
+                .kpi-card { background: white; border-radius: 10px; padding: 1rem; margin: 0.5rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+                .kpi-value { font-size: 2rem; font-weight: bold; }
+                .status-ok { color: #28a745; }
+                .status-warning { color: #ffc107; }
+                .status-critical { color: #dc3545; }
+                .section { background: white; border-radius: 10px; padding: 1.5rem; margin: 1rem 0; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+                table { font-size: 0.9rem; }
+                .footer { background: #343a40; color: white; padding: 1rem; margin-top: 2rem; text-align: center; }
+            </style>
+        </head>
+        <body>
+            <div class="header">
+                <div class="container">
+                    <h1>🚂 ONCF - Système de Monitoring des Freins Serrés</h1>
+                    <p class="mb-0">Rapport généré le 2025-08-29 à 14:01:30</p>
+                </div>
+            </div>
+
+            <div class="container mt-4">
+                <!-- KPIs -->
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="kpi-card text-center">
+                            <div class="kpi-value">576</div>
+                            <div>Total Essieux</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="kpi-card text-center">
+                            <div class="kpi-value status-ok">484</div>
+                            <div>Essieux OK</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="kpi-card text-center">
+                            <div class="kpi-value status-warning">55</div>
+                            <div>En Surveillance</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="kpi-card text-center">
+                            <div class="kpi-value status-critical">37</div>
+                            <div>Critiques</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Plotly -->
+                <div class="section">
+                    <h2>📊 Dashboard Interactif</h2>
+                    <html>
+<head><meta charset="utf-8" /></head>
+<body>
+    <div>                        <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.1.0.min.js" integrity="sha256-Ei4740bWZhaUTQuD6q9yQlgVCMPBz6CZWhevDYPv93A=" crossorigin="anonymous"></script>                <div id="plotly-dashboard" class="plotly-graph-div" style="height:1000px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("plotly-dashboard")) {                    Plotly.newPlot(                        "plotly-dashboard",                        [{"colorbar":{"title":{"text":"Temp (\u00b0C)"}},"colorscale":[[0.0,"rgb(0,104,55)"],[0.1,"rgb(26,152,80)"],[0.2,"rgb(102,189,99)"],[0.3,"rgb(166,217,106)"],[0.4,"rgb(217,239,139)"],[0.5,"rgb(255,255,191)"],[0.6,"rgb(254,224,139)"],[0.7,"rgb(253,174,97)"],[0.8,"rgb(244,109,67)"],[0.9,"rgb(215,48,39)"],[1.0,"rgb(165,0,38)"]],"text":{"dtype":"f8","bdata":"ZmZmZmZmTECamZmZmRlMQM3MzMzMzE1AZmZmZmYmTEAAAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H\u002fNzMzMzExQQM3MzMzMDExAMzMzMzOzS0AzMzMzMxNTQAAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4f5qZmZmZGUxAzczMzMzMS0DNzMzMzAxMQGZmZmZm5ktA","shape":"3, 12"},"textfont":{"size":10},"texttemplate":"%{text}\u00b0C","x":["E1","E2","E3","E4","E5","E6","E7","E8","E9","E10","E11","E12"],"y":["V1","V2","V3"],"z":{"dtype":"f8","bdata":"5Eh4W8dgTEDxKt\u002f8GBxMQFBxxdnIyE1AqHLOOysrTEAAAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H\u002f0lHOE4UpQQDcqVMJeC0xAv4tOS4auS0B4HC0YZRBTQAAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4f6HDPdpyHkxAEBCwNQjMS0DQZTsBwgxMQDV1RJBR6UtA","shape":"3, 12"},"type":"heatmap","xaxis":"x","yaxis":"y"},{"mode":"lines+markers","name":"Essieu 1","x":{"dtype":"i2","bdata":"AAAMABgAJAAwADwASABUAGAAbAB4AIQAkACcAKgAtADAAMwA2ADkAPAA\u002fAAIARQBIAEsATgBRAFQAVwBaAF0AYABjAGYAaQBsAG8AcgB1AHgAewB+AEEAhACHAIoAjQC"},"y":{"dtype":"f8","bdata":"4HLuzDFJTEDYLoZsc7dLQLcloGaCFU1AMxrjqzNlS0AQuo3gOhxLQAbwbKW32EtAjM4sZ85vTED\u002fjnWBIqtOQAj3MJE\u002fUU5A9Th1QPAJTUCox4ohcqFLQI1mCft1mk1A3TnB1oH4S0A9nRZV57pLQPOrXtRtZ09AUJ3zD3sfTECQIng8Td9KQLgbAEtnZUtATEF6BWjbTEC1s6yhw4VMQKTPIR2oakxApgb4OM0xTEBux5EwD+VLQAR+OG08c0dAFNwNdXU3TECtmigO03pJQNcEq4ZFAk1AG5SrFVDrTkBQ3p5rATBLQALETO7Fl0tAOPz9L9oJTUA8EQLb881NQFVEc6uT1k1Az6e+zqBkTUAt6YvWsCxOQB96tCNTA1BAkyM5VNB7TEDRZ\u002fommitMQKQ5Pj03BEpAXJPKAYFZTEA4c50jQHVLQLgKazgU80xA+9YwlN52S0CNz5GB8hxOQGqVctVhZE1AQ3qFCJxXTUBgk04UM8RHQBZLIxCf\u002fktA"},"type":"scatter","xaxis":"x2","yaxis":"y2"},{"mode":"lines+markers","name":"Essieu 2","x":{"dtype":"i2","bdata":"AQANABkAJQAxAD0ASQBVAGEAbQB5AIUAkQCdAKkAtQDBAM0A2QDlAPEA\u002fQAJARUBIQEtATkBRQFRAV0BaQF1AYEBjQGZAaUBsQG9AckB1QHhAe0B+QEFAhECHQIpAjUC"},"y":{"dtype":"f8","bdata":"Tv1GXrz4TECJy1OzVrJKQJm9wuYSOExAMHAMLcEvSkDEzbMK+w5QQA3ywBC0xEtAUlicUtlZSkC0h1Jr8EZNQPWbk43rgk5ACSZJGGNGSkCwtOra7BJPQGlrTooxVU1AXToUMQmySUDSx4a1eoxPQEt+j46yakpA3CF1be1jS0BO3CXQu7FLQM4m\u002fDvu7UpAcmxY4oU9TUC+QKljRRdMQIi86EAsE0lAlza4SoPGS0B++l18LpNMQMFZ\u002f0r8NU9A985d2JuxTUB7XdNatA9LQCMjqZ4v60tAxvMST+9oTUD6EoLtM2pLQM3LNdRi5E5AfLMIiE6uS0DyUgIbI9ZMQEwL1wQOvUxAf8RsmwsSTECmZwoZzn9IQF3mGFgiBExA6XihYdT1TEBFrKonp41LQIbMk9f4lklAxnsYyFGgTEAd6NaEaMBNQPjSQM2cVktAIcXXgE4DTkByNlFD\u002fy9LQLQVVYa5JktAGzQAcZk6S0DFKrD+nMFIQL5NKQHpdExA"},"type":"scatter","xaxis":"x2","yaxis":"y2"},{"mode":"lines+markers","name":"Essieu 3","x":{"dtype":"i2","bdata":"AgAOABoAJgAyAD4ASgBWAGIAbgB6AIYAkgCeAKoAtgDCAM4A2gDmAPIA\u002fgAKARYBIgEuAToBRgFSAV4BagF2AYIBjgGaAaYBsgG+AcoB1gHiAe4B+gEGAhICHgIqAjYC"},"y":{"dtype":"f8","bdata":"\u002fsAWyiATTEDMU766bM1VQCfkKX4Ct0pAc+2tetJQTEA6Lb4bHANMQOq+W8Jxc0xAPBVnhQcGTkCODw9LAl1MQJv7f\u002fKAmUpACcYAn+wDTUBbPmLOvupMQCdyBYJzgFVA+X6bwQyCSkCIIFy23cdMQPUPwxw09EtAjQTMNSQHS0C71Fiy8+tLQLnG16N0EE5AuD+wP2t0S0CV7ukhXO9MQKTnsVJ49EtA2Z7yHNDxU0BPDbuzbJ9MQHN50750201AXO3F0Ch9SkCRvBZfc7NMQGqiq4Sx4UtALw3QuTiCTkCXFJV17IFLQGIkyAa7kkxAtC6Z16lPS0CoF8l+CoRWQKc+QGSZV01A7ghVvT7QS0ChgnrC9StKQPg44wrDzE1Ai0jIzFgMT0D14vnn0GhMQLRw\u002fhTbZ01AKF386BM\u002fTEBUTdjOLvFMQDlv7Qmjl1VAlu6reA2zSkAV+mKzxwFKQKg5dhyQjkpAae4zrzOdTEA2WIZH6RRMQOpjIYU0QU1A"},"type":"scatter","xaxis":"x2","yaxis":"y2"},{"mode":"lines+markers","name":"Essieu 4","x":{"dtype":"i2","bdata":"AwAPABsAJwAzAD8ASwBXAGMAbwB7AIcAkwCfAKsAtwDDAM8A2wDnAPMA\u002fwALARcBIwEvATsBRwFTAV8BawF3AYMBjwGbAacBswG\u002fAcsB1wHjAe8B+wEHAhMCHwIrAjcC"},"y":{"dtype":"f8","bdata":"f5Euykv9S0AJQCk0VJBKQAazYKHpD09AwPeakIjkTEAV1NkIFHFLQGQDVo7t1ExA4sUKFaFjTUA1yliww1hOQIVa72WsGUxAMLzpBoRtSUBowpislAFNQJEicEhqFE5AiiD65XelTED4ZsZV62pNQLl1n2dpUktAkvCbiioiS0Dm+TAaWT5NQBKv7m7dHUxAgfYeA+m+TUBSa4yJpQxNQBLFrbzTCUxAsNvKe+O6TEAou9Dbiv1KQDozsJCCz0xAjIFPZ\u002fFeSkAZjAh6ynZIQHtideA+zEtA9iudbZQBTkBzqavOjtVNQO5Cps90J0xAVLD\u002fXX48S0CGnm+aOdhNQIkVreWz20xAEGsPrREgSkAa6XhukElMQDTuAEeof0xAwSBvqA62S0B6jH+84VVJQNKV2rp+NExAfqjdGK8OTUBMmcxneatLQCl6AMXrCk1AvIBwdXgWTUBgoAj\u002ftZZNQP9YBbbGRklAPV2nf\u002f6HSkAFssmB\u002fltLQItgZr8zYEtA"},"type":"scatter","xaxis":"x2","yaxis":"y2"},{"mode":"lines+markers","name":"Essieu 5","x":{"dtype":"i2","bdata":"BAAQABwAKAA0AEAATABYAGQAcAB8AIgAlACgAKwAuADEANAA3ADoAPQAAAEMARgBJAEwATwBSAFUAWABbAF4AYQBkAGcAagBtAHAAcwB2AHkAfAB\u002fAEIAhQCIAIsAjgC"},"y":{"dtype":"f8","bdata":"J0QuHeBCSEAiR9NbJ3NKQI9GqKwZA0xA1LTAkQQyTEDknUnFvYhMQKEO\u002fMP92UxAjAUbiKt2TEDRLoE4\u002f4BNQMv6CZscyUxAJ6PnN1rgSkBKBPQYZ8JOQANcrEhYSkxALXZuO3eYUEAfBrm1fAdLQCgmK1uvGFBAenGmd42gTUBEvgZmuBNRQCctPVGxw0tAO0GweD6kUUDpnzWicb1JQCV75f7gLlJARsaljuH3TEAdhPZhfANSQJ1n5k8s+UpAOq1BFdDnUkANsVYr2SpKQA1EKQQEH1NAF8FuWYiwTUC6qRVzCelTQOBR9bnfxUtAQbbIBkoqVUC9xqVmfbxLQFBnNwwoCFVAsgXMW216TUDwGjnmupdVQBS9HNO5oktAZYh1nw1dVkBOCHs47j5KQDflNzdFt1ZA8AavGALQR0BxlGWA75xWQFZdY6gklUhATUz7YVAzWEChWphj5ApNQECyHnSK3ldAT+7t3w\u002fXTkBbQqDGjQZZQOycVsVEv0lA"},"type":"scatter","xaxis":"x2","yaxis":"y2"},{"marker":{"color":["red","red","red","red","red","red","orange","orange","orange","orange"]},"text":{"dtype":"f8","bdata":"AAAAAAAAW0DNzMzMzOxaQDMzMzMzc1pAzczMzMwMWUBmZmZmZgZZQGZmZmZmBllAzczMzMzsWEDNzMzMzMxYQAAAAAAAwFhAmpmZmZlZWEA="},"textposition":"auto","x":["E8","E8","E8","E8","E8","E5","E8","E8","E8","E8"],"y":{"dtype":"f8","bdata":"a1042+j8WkAYX1QeK+paQCTIO2n6cFpALemIdrUMWUC3v8PJYgdZQFtCoMaNBllAZquK6enrWEDNadkm+M9YQNQ8A2ucvVhAYGBhbPVbWEA="},"type":"bar","xaxis":"x3","yaxis":"y3"},{"labels":["OK","SURVEILLANCE","CRITIQUE"],"marker":{"colors":["#2ecc71","#f39c12","#e74c3c"]},"values":{"dtype":"i2","bdata":"5AE3ACUA"},"type":"pie","domain":{"x":[0.35555555555555557,0.6444444444444445],"y":[0.7777777777777778,1.0]}},{"marker":{"color":["red","red","red","red","red","red","red","red","red","red"]},"orientation":"h","text":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="},"textposition":"auto","x":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="},"y":["E8","E3","E8","E8","E8","E8","E8","E3","E8","E8"],"type":"bar","xaxis":"x5","yaxis":"y5"},{"marker":{"color":"skyblue"},"nbinsx":20,"x":{"dtype":"f8","bdata":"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"},"type":"histogram","xaxis":"x7","yaxis":"y7"},{"marker":{"color":["red","orange","yellow"]},"text":{"dtype":"f8","bdata":"AAAAAACAS0AAAAAAAIBCQA=="},"textposition":"auto","x":["SURVEILLANCE","FREIN_SERRE"],"y":{"dtype":"i1","bdata":"NyU="},"type":"bar","xaxis":"x4","yaxis":"y4"},{"cells":{"align":"left","fill":{"color":"lavender"},"values":[["M\u00e9trique","Total Essieux","Essieux OK","Essieux Surveillance","Essieux Critiques","Temp Moyenne","Temp Max","Alertes"],["Valeur",576,484,55,37,"58.8\u00b0C","108.0\u00b0C",92]]},"header":{"align":"left","fill":{"color":"paleturquoise"},"values":["M\u00e9trique","Valeur"]},"type":"table","domain":{"x":[0.7111111111111111,1.0],"y":[0.0,0.22222222222222224]}}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,0.2888888888888889]},"yaxis":{"anchor":"x","domain":[0.7777777777777778,1.0]},"xaxis2":{"anchor":"y2","domain":[0.7111111111111111,1.0]},"yaxis2":{"anchor":"x2","domain":[0.7777777777777778,1.0]},"xaxis3":{"anchor":"y3","domain":[0.0,0.2888888888888889]},"yaxis3":{"anchor":"x3","domain":[0.3888888888888889,0.6111111111111112]},"xaxis4":{"anchor":"y4","domain":[0.35555555555555557,0.6444444444444445]},"yaxis4":{"anchor":"x4","domain":[0.3888888888888889,0.6111111111111112]},"xaxis5":{"anchor":"y5","domain":[0.7111111111111111,1.0]},"yaxis5":{"anchor":"x5","domain":[0.3888888888888889,0.6111111111111112]},"xaxis6":{"anchor":"y6","domain":[0.0,0.2888888888888889]},"yaxis6":{"anchor":"x6","domain":[0.0,0.22222222222222224]},"xaxis7":{"anchor":"y7","domain":[0.35555555555555557,0.6444444444444445]},"yaxis7":{"anchor":"x7","domain":[0.0,0.22222222222222224]},"annotations":[{"font":{"size":16},"showarrow":false,"text":"Heatmap Temp\u00e9ratures","x":0.14444444444444446,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Distribution \u00c9tats","x":0.5,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"\u00c9volution Temporelle","x":0.8555555555555556,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Top 10 Temp\u00e9ratures","x":0.14444444444444446,"xanchor":"center","xref":"paper","y":0.6111111111111112,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Alertes par Type","x":0.5,"xanchor":"center","xref":"paper","y":0.6111111111111112,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"RUL Analysis","x":0.8555555555555556,"xanchor":"center","xref":"paper","y":0.6111111111111112,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Tendance Moyenne","x":0.14444444444444446,"xanchor":"center","xref":"paper","y":0.22222222222222224,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Distribution RUL","x":0.5,"xanchor":"center","xref":"paper","y":0.22222222222222224,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"KPI Summary","x":0.8555555555555556,"xanchor":"center","xref":"paper","y":0.22222222222222224,"yanchor":"bottom","yref":"paper"}],"title":{"text":"ONCF - Dashboard Interactif Monitoring\u003cbr\u003e2025-08-29 14:00:26"},"showlegend":true,"height":1000},                        {"responsive": true}                    )                };            </script>        </div>
+</body>
+</html>
+                </div>
+
+                <!-- Alertes -->
+                <div class="section">
+                    <h2>⚠️ Alertes Actives</h2>
+                    <table border="1" class="dataframe table table-striped">
+  <thead>
+    <tr style="text-align: right;">
+      <th>id</th>
+      <th>timestamp</th>
+      <th>train_id</th>
+      <th>essieu</th>
+      <th>type_alerte</th>
+      <th>niveau</th>
+      <th>temperature</th>
+      <th>delta_temp</th>
+      <th>action_requise</th>
+      <th>acquittee</th>
+      <th>metadata</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>d9809aa2fc30</td>
+      <td>2025-08-29 12:05:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>8</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>100.115405</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>aed0fd2327f5</td>
+      <td>2025-08-29 12:05:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>12</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>61.881312</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 76.23737565554912, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>0c264b1cbeec</td>
+      <td>2025-08-29 12:05:04.445663</td>
+      <td>ONCF-2025-002</td>
+      <td>3</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>87.209761</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>7d590bce3004</td>
+      <td>2025-08-29 12:10:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>4</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>62.124317</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 75.75136533314426, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>62380450ee90</td>
+      <td>2025-08-29 12:10:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>8</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>99.249521</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>be8fc5cd9756</td>
+      <td>2025-08-29 12:10:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>9</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>60.368680</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 79.26264093143968, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>705c47888504</td>
+      <td>2025-08-29 12:15:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>2</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>64.234072</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 71.5318552482803, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>c43008497a69</td>
+      <td>2025-08-29 12:15:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>8</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>105.765284</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>b13fcd432066</td>
+      <td>2025-08-29 12:20:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>3</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>60.047105</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 79.90579094823175, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>413df0620606</td>
+      <td>2025-08-29 12:20:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>8</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>94.889941</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>d045d341183e</td>
+      <td>2025-08-29 12:20:04.445663</td>
+      <td>ONCF-2025-002</td>
+      <td>1</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>61.336991</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 77.32601893920584, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>a7ede534ec77</td>
+      <td>2025-08-29 12:20:04.445663</td>
+      <td>ONCF-2025-002</td>
+      <td>4</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>60.693472</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 78.61305610016932, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>459eab6c82df</td>
+      <td>2025-08-29 12:25:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>1</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>60.634752</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 78.7304951688601, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>4bdd8157cd5e</td>
+      <td>2025-08-29 12:25:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>2</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>61.022814</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 77.95437298378981, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>8efa6d565107</td>
+      <td>2025-08-29 12:25:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>8</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>91.728009</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>7dbf28cea549</td>
+      <td>2025-08-29 12:30:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>2</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>62.147853</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 75.70429350928794, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>df208fe933bc</td>
+      <td>2025-08-29 12:30:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>5</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>61.518771</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 76.96245742960204, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>d3520850f84b</td>
+      <td>2025-08-29 12:30:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>8</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>94.745678</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>b194f5d135c0</td>
+      <td>2025-08-29 12:30:04.445663</td>
+      <td>ONCF-2025-002</td>
+      <td>3</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>86.007050</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>de49ada2ede6</td>
+      <td>2025-08-29 12:30:04.445663</td>
+      <td>ONCF-2025-002</td>
+      <td>4</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>60.159493</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 79.68101300286592, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>91c470e4929c</td>
+      <td>2025-08-29 12:30:04.445663</td>
+      <td>ONCF-2025-002</td>
+      <td>6</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>61.534504</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 76.93099169632062, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>ee9eae5cfeda</td>
+      <td>2025-08-29 12:30:04.445663</td>
+      <td>ONCF-2025-002</td>
+      <td>10</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>60.453976</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 79.09204764387681, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>f4726d2d267d</td>
+      <td>2025-08-29 12:35:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>5</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>66.382277</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 67.23544529366936, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>7e853f38e017</td>
+      <td>2025-08-29 12:35:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>8</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>89.807230</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>80aa97b48b47</td>
+      <td>2025-08-29 12:35:04.445663</td>
+      <td>ONCF-2025-002</td>
+      <td>2</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>63.097495</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 73.80501043165052, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>d387e050ec27</td>
+      <td>2025-08-29 12:35:04.445663</td>
+      <td>ONCF-2025-002</td>
+      <td>8</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>61.419835</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 77.1603302046826, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>ca4670fd395b</td>
+      <td>2025-08-29 12:35:04.445663</td>
+      <td>ONCF-2025-002</td>
+      <td>10</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>61.653235</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 76.69352988403055, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>51e13b8cc315</td>
+      <td>2025-08-29 12:40:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>1</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>62.808039</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 74.38392153506011, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>65d793f64129</td>
+      <td>2025-08-29 12:40:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>5</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>64.385703</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 71.22859422275974, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>82406c2097ed</td>
+      <td>2025-08-29 12:40:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>8</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>95.737070</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>034ce3b19300</td>
+      <td>2025-08-29 12:45:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>5</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>68.308130</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 63.38374041254963, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>7848d9fb7d84</td>
+      <td>2025-08-29 12:45:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>8</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>95.069420</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>92f93b5a3686</td>
+      <td>2025-08-29 12:45:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>10</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>62.786402</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 74.42719509261867, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>d5d5c018fb6c</td>
+      <td>2025-08-29 12:45:04.445663</td>
+      <td>ONCF-2025-002</td>
+      <td>3</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>60.128560</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 79.7428808586893, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>4b93f014412d</td>
+      <td>2025-08-29 12:45:04.445663</td>
+      <td>ONCF-2025-002</td>
+      <td>8</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>60.669886</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 78.66022712834898, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>aafe85517294</td>
+      <td>2025-08-29 12:50:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>5</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>70.566313</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 58.867374091865855, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>8f61df97abf3</td>
+      <td>2025-08-29 12:50:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>8</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>99.686152</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>7785705b6f02</td>
+      <td>2025-08-29 12:55:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>5</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>72.732483</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 54.53503470592008, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>f8708101f295</td>
+      <td>2025-08-29 12:55:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>8</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>107.951712</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>95c1f0c32962</td>
+      <td>2025-08-29 12:55:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>9</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>61.921150</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 76.15769912140239, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>ec62689b54c4</td>
+      <td>2025-08-29 12:55:04.445663</td>
+      <td>ONCF-2025-002</td>
+      <td>3</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>79.778327</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 40.443345571643675, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>3a58f3a14746</td>
+      <td>2025-08-29 13:00:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>5</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>72.054467</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 55.8910665688737, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>11d5b0c6d0ab</td>
+      <td>2025-08-29 13:00:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>8</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>95.579575</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>20fe9585b3d5</td>
+      <td>2025-08-29 13:00:04.445663</td>
+      <td>ONCF-2025-002</td>
+      <td>2</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>62.421762</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 75.15647625983637, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>aae5725a640a</td>
+      <td>2025-08-29 13:00:04.445663</td>
+      <td>ONCF-2025-002</td>
+      <td>9</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>60.568066</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 78.86386809896747, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>fcb7558c2d4e</td>
+      <td>2025-08-29 13:05:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>5</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>75.622075</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 48.755849239087354, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>6a1ba349de13</td>
+      <td>2025-08-29 13:05:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>8</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>96.519504</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>66036bba2fd9</td>
+      <td>2025-08-29 13:10:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>5</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>76.484620</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 47.03075973453778, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>d06af9914bfe</td>
+      <td>2025-08-29 13:10:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>8</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>97.137132</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>f3b7a5a9ff96</td>
+      <td>2025-08-29 13:10:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>9</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>60.180444</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 79.6391129596317, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>14b7245cd82c</td>
+      <td>2025-08-29 13:10:04.445663</td>
+      <td>ONCF-2025-002</td>
+      <td>1</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>61.838381</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 76.32323702091487, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>330f0209377e</td>
+      <td>2025-08-29 13:10:04.445663</td>
+      <td>ONCF-2025-002</td>
+      <td>3</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>61.017356</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 77.96528773004981, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>aa6f09d1a5a7</td>
+      <td>2025-08-29 13:10:04.445663</td>
+      <td>ONCF-2025-002</td>
+      <td>4</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>60.012342</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 79.9753156628723, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>c8795ddc8175</td>
+      <td>2025-08-29 13:15:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>5</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>79.641202</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 40.717596490563835, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>79a4dc33208f</td>
+      <td>2025-08-29 13:15:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>8</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>94.249801</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>4c008c193ed1</td>
+      <td>2025-08-29 13:15:04.445663</td>
+      <td>ONCF-2025-002</td>
+      <td>2</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>61.784266</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 76.43146795984721, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>039d29858d87</td>
+      <td>2025-08-29 13:20:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>5</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>84.660768</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>55a34f8cfa19</td>
+      <td>2025-08-29 13:20:04.445663</td>
+      <td>ONCF-2025-001</td>
+      <td>8</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>88.709076</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>60307f748812</td>
+      <td>2025-08-29 13:20:04.445663</td>
+      <td>ONCF-2025-002</td>
+      <td>3</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>90.063141</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>bfa685bf7771</td>
+      <td>2025-08-29 13:20:04.445663</td>
+      <td>ONCF-2025-002</td>
+      <td>7</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>61.330402</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 77.33919647268199, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>fd706c5d0290</td>
+      <td>2025-08-29 13:25:04.452517</td>
+      <td>ONCF-2025-001</td>
+      <td>5</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>84.127444</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>012d78721404</td>
+      <td>2025-08-29 13:25:04.452517</td>
+      <td>ONCF-2025-001</td>
+      <td>8</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>93.009927</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>a70c82bea0b1</td>
+      <td>2025-08-29 13:25:04.452517</td>
+      <td>ONCF-2025-002</td>
+      <td>8</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>60.239361</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 79.52127816116968, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>d7ff6e61fb98</td>
+      <td>2025-08-29 13:25:04.452517</td>
+      <td>ONCF-2025-002</td>
+      <td>9</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>62.355012</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 75.2899750449039, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>90db1541a1ad</td>
+      <td>2025-08-29 13:25:04.452517</td>
+      <td>ONCF-2025-002</td>
+      <td>10</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>63.291350</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 73.41730091114765, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>ac2e0fb9ef3e</td>
+      <td>2025-08-29 13:30:04.452517</td>
+      <td>ONCF-2025-001</td>
+      <td>1</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>60.349147</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 79.30170666062195, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>7ca5ab92cdca</td>
+      <td>2025-08-29 13:30:04.452517</td>
+      <td>ONCF-2025-001</td>
+      <td>5</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>86.370782</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>c34e221a205e</td>
+      <td>2025-08-29 13:30:04.452517</td>
+      <td>ONCF-2025-001</td>
+      <td>8</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>100.198576</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>48c548871760</td>
+      <td>2025-08-29 13:30:04.452517</td>
+      <td>ONCF-2025-002</td>
+      <td>1</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>64.051949</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 71.89610113859729, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>bc365def52b9</td>
+      <td>2025-08-29 13:35:04.452517</td>
+      <td>ONCF-2025-001</td>
+      <td>3</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>62.096460</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 75.80708008233144, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>8fabd450ff89</td>
+      <td>2025-08-29 13:35:04.452517</td>
+      <td>ONCF-2025-001</td>
+      <td>5</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>89.453956</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>340867701ceb</td>
+      <td>2025-08-29 13:35:04.452517</td>
+      <td>ONCF-2025-001</td>
+      <td>8</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>94.981531</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>9684aac774b4</td>
+      <td>2025-08-29 13:35:04.452517</td>
+      <td>ONCF-2025-001</td>
+      <td>9</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>60.972769</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 78.05446246298835, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>3bfdbc48e04a</td>
+      <td>2025-08-29 13:35:04.452517</td>
+      <td>ONCF-2025-001</td>
+      <td>10</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>60.522589</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 78.95482290992094, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>65f1e056a44f</td>
+      <td>2025-08-29 13:40:04.452517</td>
+      <td>ONCF-2025-001</td>
+      <td>5</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>90.863600</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>c81171cdd721</td>
+      <td>2025-08-29 13:40:04.452517</td>
+      <td>ONCF-2025-001</td>
+      <td>8</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>97.436854</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>62a01f511280</td>
+      <td>2025-08-29 13:40:04.452517</td>
+      <td>ONCF-2025-002</td>
+      <td>6</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>61.578893</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 76.84221329227438, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>ba2b638097ee</td>
+      <td>2025-08-29 13:40:04.452517</td>
+      <td>ONCF-2025-002</td>
+      <td>12</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>61.438847</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 77.12230686832697, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>da32bdc2a19b</td>
+      <td>2025-08-29 13:45:04.452517</td>
+      <td>ONCF-2025-001</td>
+      <td>5</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>90.452118</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>071a9ddb89b4</td>
+      <td>2025-08-29 13:45:04.452517</td>
+      <td>ONCF-2025-001</td>
+      <td>8</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>107.658882</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>1acd0e56872d</td>
+      <td>2025-08-29 13:45:04.452517</td>
+      <td>ONCF-2025-002</td>
+      <td>3</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>86.369326</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>21d8f2a5412e</td>
+      <td>2025-08-29 13:45:04.452517</td>
+      <td>ONCF-2025-002</td>
+      <td>8</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>62.940196</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 74.11960837056829, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>4fd34d438f67</td>
+      <td>2025-08-29 13:50:04.452517</td>
+      <td>ONCF-2025-001</td>
+      <td>2</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>60.025833</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 79.94833353928287, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>ecc7d4babb9b</td>
+      <td>2025-08-29 13:50:04.452517</td>
+      <td>ONCF-2025-001</td>
+      <td>5</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>96.801781</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>cd2c9f71f312</td>
+      <td>2025-08-29 13:50:04.452517</td>
+      <td>ONCF-2025-001</td>
+      <td>6</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>60.593671</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 78.81265896271395, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>a231adfe0fa8</td>
+      <td>2025-08-29 13:50:04.452517</td>
+      <td>ONCF-2025-001</td>
+      <td>8</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>97.423533</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>642cf58858cb</td>
+      <td>2025-08-29 13:50:04.452517</td>
+      <td>ONCF-2025-002</td>
+      <td>1</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>60.226151</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 79.54769860039396, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>03dd8b61b7da</td>
+      <td>2025-08-29 13:55:04.452517</td>
+      <td>ONCF-2025-001</td>
+      <td>5</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>95.477201</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>34fcea1a734b</td>
+      <td>2025-08-29 13:55:04.452517</td>
+      <td>ONCF-2025-001</td>
+      <td>8</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>98.962672</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>60538e550ee7</td>
+      <td>2025-08-29 13:55:04.452517</td>
+      <td>ONCF-2025-002</td>
+      <td>5</td>
+      <td>SURVEILLANCE</td>
+      <td>SeverityLevel.WARNING</td>
+      <td>61.680172</td>
+      <td>None</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 76.6396560837227, 'etat_ml': 'EtatEssieu.SURVEILLANCE', 'etat_seuil': 'EtatEssieu.SURVEILLANCE'}</td>
+    </tr>
+    <tr>
+      <td>ed432d974dca</td>
+      <td>2025-08-29 14:00:04.454025</td>
+      <td>ONCF-2025-001</td>
+      <td>5</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>100.102403</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+    <tr>
+      <td>d294d4678066</td>
+      <td>2025-08-29 14:00:04.454025</td>
+      <td>ONCF-2025-001</td>
+      <td>8</td>
+      <td>FREIN_SERRE</td>
+      <td>SeverityLevel.CRITICAL</td>
+      <td>95.737039</td>
+      <td>None</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+      <td>False</td>
+      <td>{'confidence': 0.8, 'rul_hours': 0.0, 'etat_ml': 'EtatEssieu.CRITIQUE', 'etat_seuil': 'EtatEssieu.CRITIQUE'}</td>
+    </tr>
+  </tbody>
+</table>
+                </div>
+
+                <!-- Analyses -->
+                <div class="section">
+                    <h2>📈 Résultats d'Analyse</h2>
+                    <table border="1" class="dataframe table table-striped">
+  <thead>
+    <tr style="text-align: right;">
+      <th>essieu</th>
+      <th>temp_actuelle</th>
+      <th>etat_seuil</th>
+      <th>etat_ml</th>
+      <th>confidence</th>
+      <th>rul_hours</th>
+      <th>action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>56.57</td>
+      <td>EtatEssieu.OK</td>
+      <td>EtatEssieu.OK</td>
+      <td>0.80</td>
+      <td>1000.00</td>
+      <td>RAS - Continuer surveillance</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>57.94</td>
+      <td>EtatEssieu.OK</td>
+      <td>EtatEssieu.OK</td>
+      <td>0.80</td>
+      <td>1000.00</td>
+      <td>RAS - Continuer surveillance</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>56.15</td>
+      <td>EtatEssieu.OK</td>
+      <td>EtatEssieu.OK</td>
+      <td>0.80</td>
+      <td>1000.00</td>
+      <td>RAS - Continuer surveillance</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>55.98</td>
+      <td>EtatEssieu.OK</td>
+      <td>EtatEssieu.OK</td>
+      <td>0.80</td>
+      <td>1000.00</td>
+      <td>RAS - Continuer surveillance</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>48.52</td>
+      <td>EtatEssieu.OK</td>
+      <td>EtatEssieu.OK</td>
+      <td>0.80</td>
+      <td>1000.00</td>
+      <td>RAS - Continuer surveillance</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>57.94</td>
+      <td>EtatEssieu.OK</td>
+      <td>EtatEssieu.OK</td>
+      <td>0.80</td>
+      <td>1000.00</td>
+      <td>RAS - Continuer surveillance</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>58.87</td>
+      <td>EtatEssieu.OK</td>
+      <td>EtatEssieu.OK</td>
+      <td>0.80</td>
+      <td>1000.00</td>
+      <td>RAS - Continuer surveillance</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>100.12</td>
+      <td>EtatEssieu.CRITIQUE</td>
+      <td>EtatEssieu.CRITIQUE</td>
+      <td>0.80</td>
+      <td>0.00</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>58.47</td>
+      <td>EtatEssieu.OK</td>
+      <td>EtatEssieu.OK</td>
+      <td>0.80</td>
+      <td>1000.00</td>
+      <td>RAS - Continuer surveillance</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>55.13</td>
+      <td>EtatEssieu.OK</td>
+      <td>EtatEssieu.OK</td>
+      <td>0.80</td>
+      <td>1000.00</td>
+      <td>RAS - Continuer surveillance</td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>56.51</td>
+      <td>EtatEssieu.OK</td>
+      <td>EtatEssieu.OK</td>
+      <td>0.80</td>
+      <td>1000.00</td>
+      <td>RAS - Continuer surveillance</td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td>61.88</td>
+      <td>EtatEssieu.SURVEILLANCE</td>
+      <td>EtatEssieu.SURVEILLANCE</td>
+      <td>0.80</td>
+      <td>76.24</td>
+      <td>MAINTENANCE PRÉDICTIVE - Planifier intervention</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>55.43</td>
+      <td>EtatEssieu.OK</td>
+      <td>EtatEssieu.OK</td>
+      <td>0.80</td>
+      <td>1000.00</td>
+      <td>RAS - Continuer surveillance</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>53.39</td>
+      <td>EtatEssieu.OK</td>
+      <td>EtatEssieu.OK</td>
+      <td>0.80</td>
+      <td>1000.00</td>
+      <td>RAS - Continuer surveillance</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>87.21</td>
+      <td>EtatEssieu.CRITIQUE</td>
+      <td>EtatEssieu.CRITIQUE</td>
+      <td>0.80</td>
+      <td>0.00</td>
+      <td>ARRÊT IMMÉDIAT - Frein serré détecté</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>53.13</td>
+      <td>EtatEssieu.OK</td>
+      <td>EtatEssieu.OK</td>
+      <td>0.80</td>
+      <td>1000.00</td>
+      <td>RAS - Continuer surveillance</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>52.90</td>
+      <td>EtatEssieu.OK</td>
+      <td>EtatEssieu.OK</td>
+      <td>0.80</td>
+      <td>1000.00</td>
+      <td>RAS - Continuer surveillance</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>55.57</td>
+      <td>EtatEssieu.OK</td>
+      <td>EtatEssieu.OK</td>
+      <td>0.80</td>
+      <td>1000.00</td>
+      <td>RAS - Continuer surveillance</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>57.08</td>
+      <td>EtatEssieu.OK</td>
+      <td>EtatEssieu.OK</td>
+      <td>0.80</td>
+      <td>1000.00</td>
+      <td>RAS - Continuer surveillance</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>59.13</td>
+      <td>EtatEssieu.OK</td>
+      <td>EtatEssieu.OK</td>
+      <td>0.80</td>
+      <td>1000.00</td>
+      <td>RAS - Continuer surveillance</td>
+    </tr>
+  </tbody>
+</table>
+                </div>
+
+                <!-- Recommandations -->
+                <div class="section">
+                    <h2>💡 Recommandations</h2>
+                    <ul>
+                        <li><strong>Essieux Critiques:</strong> Arrêt immédiat et inspection requise pour 37 essieu(x)</li>
+                        <li><strong>Maintenance Prédictive:</strong> Planifier intervention pour 55 essieu(x) en surveillance</li>
+                        <li><strong>Température Moyenne:</strong> 58.8°C - Dans les normes</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>© 2025 ONCF - Système de Monitoring Intelligent | PFE 2025</p>
+            </div>
+
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+        </body>
+        </html>
+        
